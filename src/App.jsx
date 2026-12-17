@@ -72,6 +72,7 @@ export default function App() {
         <ProjectWorkspace
           onBack={() => setActivePage('Projects')}
           project={selectedProject}
+          user={user}
         />
       )}
       {activePage === 'Profile & settings' && (

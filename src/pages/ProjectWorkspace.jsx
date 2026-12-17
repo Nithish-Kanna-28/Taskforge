@@ -1,3 +1,7 @@
+import { useCallback, useState } from 'react';
+import ProjectTeam from '../components/ProjectTeam.jsx';
+import ProjectTaskBoard from '../components/ProjectTaskBoard.jsx';
+
 function formatDeadline(deadline) {
   if (!deadline) return 'No deadline set';
 
@@ -8,7 +12,20 @@ function formatDeadline(deadline) {
   });
 }
 
-export default function ProjectWorkspace({ project, onBack }) {
+export default function ProjectWorkspace({ project, user, onBack }) {
+  const [taskSummary, setTaskSummary] = useState({
+    total: project.taskCount || 0,
+    completed: project.completedTaskCount || 0,
+  });
+
+  const updateTaskSummary = useCallback((summary) => {
+    setTaskSummary(summary);
+  }, []);
+
+  const progress = taskSummary.total
+    ? Math.round((taskSummary.completed / taskSummary.total) * 100)
+    : 0;
+
   return (
     <div className="project-workspace-page">
       <button className="project-back-button" onClick={onBack} type="button">
@@ -28,23 +45,36 @@ export default function ProjectWorkspace({ project, onBack }) {
         <div className="project-overview-top">
           <div>
             <span className="eyebrow">Progress</span>
-            <h2>{project.progress}% complete</h2>
+            <h2>{progress}% complete</h2>
           </div>
           <span className="project-deadline-value">{formatDeadline(project.deadline)}</span>
         </div>
         <div
-          aria-label={`Project progress: ${project.progress}%`}
+          aria-label={`Project progress: ${progress}%`}
           className="progress-track progress-track-large"
           role="img"
         >
-          <span style={{ width: `${project.progress}%` }} />
+          <span style={{ width: `${progress}%` }} />
         </div>
         <p className="project-task-count">
-          {project.taskCount
-            ? `${project.completedTaskCount} of ${project.taskCount} tasks completed`
+          {taskSummary.total
+            ? `${taskSummary.completed} of ${taskSummary.total} tasks completed`
             : 'No tasks have been added to this project yet.'}
         </p>
       </section>
+
+      <ProjectTaskBoard
+        onProgressChange={updateTaskSummary}
+        projectId={project.id}
+        user={user}
+        viewerRole={project.role}
+      />
+
+      <ProjectTeam
+        projectId={project.id}
+        user={user}
+        viewerRole={project.role}
+      />
     </div>
   );
 }
