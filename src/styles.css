@@ -586,6 +586,320 @@ h2,
   gap: 14px;
 }
 
+.dashboard-page-heading {
+  align-items: center;
+}
+
+.dashboard-welcome-card {
+  min-height: 225px;
+  margin-bottom: 20px;
+}
+
+.dashboard-welcome-card .welcome-copy {
+  width: min(62%, 560px);
+}
+
+.dashboard-welcome-card .welcome-copy p {
+  margin-bottom: 17px;
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dashboard-stat-card {
+  display: grid;
+  min-height: 110px;
+  align-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e6e9e2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.dashboard-stat-label {
+  color: #78857b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dashboard-stat-card strong {
+  color: var(--green-dark);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1;
+}
+
+.dashboard-stat-completed {
+  border-color: #dce8da;
+  background: #fbfdfb;
+}
+
+.dashboard-stat-in-progress {
+  border-color: #e4e6d9;
+  background: #fdfdf9;
+}
+
+.dashboard-stat-pending {
+  border-color: #e9e5d9;
+  background: #fffefa;
+}
+
+.dashboard-progress-card {
+  margin-bottom: 20px;
+  padding: 19px 21px 16px;
+  border: 1px solid #e6e9e2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.dashboard-progress-heading,
+.dashboard-panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.dashboard-progress-heading .eyebrow,
+.dashboard-panel-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.dashboard-progress-heading h2,
+.dashboard-panel-heading h2 {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+
+.dashboard-progress-heading > strong {
+  color: #56745d;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.dashboard-progress-track {
+  height: 9px;
+  margin-top: 15px;
+}
+
+.dashboard-progress-card > p {
+  margin: 8px 0 0;
+  color: #859087;
+  font-size: 10px;
+}
+
+.dashboard-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e6e9e2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.dashboard-panel-heading {
+  min-height: 35px;
+  margin-bottom: 12px;
+}
+
+.dashboard-panel-note {
+  color: #89948b;
+  font-size: 9px;
+}
+
+.dashboard-panel-link {
+  flex: 0 0 auto;
+  padding: 4px 0;
+  border: 0;
+  color: #56745d;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dashboard-panel-link:hover {
+  text-decoration: underline;
+}
+
+.dashboard-activity-list,
+.dashboard-deadline-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-activity-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 57px;
+  padding: 9px 0;
+  border-top: 1px solid #edf0ea;
+}
+
+.dashboard-activity-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #78947e;
+}
+
+.activity-task {
+  background: #9c9b70;
+}
+
+.activity-message {
+  background: #7e9a9b;
+}
+
+.activity-file {
+  background: #9b8067;
+}
+
+.dashboard-activity-copy,
+.dashboard-deadline-item > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.dashboard-activity-copy strong,
+.dashboard-deadline-item strong {
+  overflow: hidden;
+  color: #536258;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-activity-copy span,
+.dashboard-deadline-item > div > span {
+  overflow: hidden;
+  color: #89948b;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-activity-item time {
+  color: #919b93;
+  font-size: 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dashboard-deadline-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 57px;
+  padding: 9px 0;
+  border-top: 1px solid #edf0ea;
+}
+
+.dashboard-deadline-date {
+  color: #58715d;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.dashboard-panel-empty {
+  margin: 0;
+  padding: 17px 4px 5px;
+  color: #879188;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.dashboard-empty-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+  padding: 17px 19px;
+  border: 1px solid #dfe7dc;
+  border-radius: 9px;
+  background: #fdfefd;
+}
+
+.dashboard-empty-banner h2 {
+  margin: 0 0 5px;
+  color: var(--green-dark);
+  font-size: 13px;
+}
+
+.dashboard-empty-banner p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dashboard-empty-banner .button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  font-size: 10px;
+}
+
+.dashboard-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-state {
+  display: grid;
+  min-height: 210px;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  border: 1px solid #e6e9e2;
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: #fff;
+}
+
+.dashboard-state p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.dashboard-state-mark {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #e2e9df;
+  border-top-color: var(--green-muted);
+  border-radius: 50%;
+  animation: dashboard-spin 800ms linear infinite;
+}
+
+@keyframes dashboard-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .setup-card {
   position: relative;
   display: flex;
@@ -2894,6 +3208,14 @@ button.my-task-project-link:hover {
     gap: 10px;
   }
 
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-content-grid {
+    grid-template-columns: 1fr;
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
   }
@@ -2941,6 +3263,10 @@ button.my-task-project-link:hover {
   }
 
   .project-file-upload > .button {
+    width: 100%;
+  }
+
+  .dashboard-welcome-card .welcome-copy {
     width: 100%;
   }
 
@@ -3089,6 +3415,51 @@ button.my-task-project-link:hover {
 
   .global-team-members {
     grid-template-columns: 1fr;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .dashboard-stat-card {
+    min-height: 92px;
+    padding: 13px;
+  }
+
+  .dashboard-stat-card strong {
+    font-size: 23px;
+  }
+
+  .dashboard-progress-card {
+    padding: 16px;
+  }
+
+  .dashboard-panel {
+    padding: 14px;
+  }
+
+  .dashboard-panel-heading {
+    align-items: flex-start;
+  }
+
+  .dashboard-activity-item {
+    grid-template-columns: 8px minmax(0, 1fr);
+  }
+
+  .dashboard-activity-item time {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .dashboard-empty-banner,
+  .dashboard-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-empty-banner .button {
+    width: 100%;
   }
 
   .setup-number {
