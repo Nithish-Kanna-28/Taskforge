@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import ProjectTeam from '../components/ProjectTeam.jsx';
 import ProjectTaskBoard from '../components/ProjectTaskBoard.jsx';
 
@@ -12,7 +12,7 @@ function formatDeadline(deadline) {
   });
 }
 
-export default function ProjectWorkspace({ project, user, onBack }) {
+export default function ProjectWorkspace({ project, user, onBack, focusSection }) {
   const [taskSummary, setTaskSummary] = useState({
     total: project.taskCount || 0,
     completed: project.completedTaskCount || 0,
@@ -25,6 +25,15 @@ export default function ProjectWorkspace({ project, user, onBack }) {
   const progress = taskSummary.total
     ? Math.round((taskSummary.completed / taskSummary.total) * 100)
     : 0;
+
+  useEffect(() => {
+    if (focusSection === 'team') {
+      document.getElementById('project-team')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [focusSection, project.id]);
 
   return (
     <div className="project-workspace-page">
@@ -71,6 +80,7 @@ export default function ProjectWorkspace({ project, user, onBack }) {
       />
 
       <ProjectTeam
+        id="project-team"
         projectId={project.id}
         user={user}
         viewerRole={project.role}

@@ -11,7 +11,7 @@ function getMemberName(member, profile, user) {
   return 'Name not set';
 }
 
-export default function ProjectTeam({ projectId, user, viewerRole }) {
+export default function ProjectTeam({ projectId, user, viewerRole, id }) {
   const [members, setMembers] = useState([]);
   const [roleDrafts, setRoleDrafts] = useState({});
   const [loading, setLoading] = useState(true);
@@ -205,7 +205,7 @@ export default function ProjectTeam({ projectId, user, viewerRole }) {
   const adminCount = members.filter((member) => member.role === 'admin').length;
 
   return (
-    <section aria-labelledby="project-team-title" className="project-team-section">
+    <section aria-labelledby="project-team-title" className="project-team-section" id={id}>
       <div className="project-team-heading">
         <div>
           <span className="eyebrow">People &amp; access</span>

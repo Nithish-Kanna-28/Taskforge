@@ -7,6 +7,10 @@ import ProjectWorkspace from './pages/ProjectWorkspace.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import WorkspacePlaceholder from './pages/WorkspacePlaceholder.jsx';
+import MessagesPage from './pages/MessagesPage.jsx';
+import NotificationsPage from './pages/NotificationsPage.jsx';
+import MyTasksPage from './pages/MyTasksPage.jsx';
+import TeamPage from './pages/TeamPage.jsx';
 import { supabaseConfigured } from './lib/supabase.js';
 
 function LoadingScreen() {
@@ -25,7 +29,16 @@ export default function App() {
   const { user, loading, authError, signIn, signUp, signOut, updateProfile } = useAuth();
   const [activePage, setActivePage] = useState('Dashboard');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [workspaceReturnPage, setWorkspaceReturnPage] = useState('Projects');
+  const [workspaceFocus, setWorkspaceFocus] = useState(null);
   const [signOutError, setSignOutError] = useState('');
+
+  function openProjectWorkspace(project, focusSection = null) {
+    setSelectedProject(project);
+    setWorkspaceReturnPage(activePage);
+    setWorkspaceFocus(focusSection);
+    setActivePage('Project workspace');
+  }
 
   async function handleSignOut() {
     setSignOutError('');
@@ -61,24 +74,39 @@ export default function App() {
       {activePage === 'Dashboard' && <DashboardPage onNavigate={setActivePage} user={user} />}
       {activePage === 'Projects' && (
         <ProjectsPage
-          onOpenProject={(project) => {
-            setSelectedProject(project);
-            setActivePage('Project workspace');
-          }}
+          onOpenProject={openProjectWorkspace}
           user={user}
         />
       )}
       {activePage === 'Project workspace' && selectedProject && (
         <ProjectWorkspace
-          onBack={() => setActivePage('Projects')}
+          focusSection={workspaceFocus}
+          onBack={() => setActivePage(workspaceReturnPage)}
           project={selectedProject}
           user={user}
         />
       )}
+      {activePage === 'Messages' && <MessagesPage user={user} />}
+      {activePage === 'Notifications' && <NotificationsPage user={user} />}
+      {activePage === 'My Tasks' && (
+        <MyTasksPage onOpenProject={openProjectWorkspace} user={user} />
+      )}
+      {activePage === 'Team' && (
+        <TeamPage onOpenProject={openProjectWorkspace} user={user} />
+      )}
       {activePage === 'Profile & settings' && (
         <ProfilePage onSaveProfile={updateProfile} user={user} />
       )}
-      {!['Dashboard', 'Projects', 'Project workspace', 'Profile & settings'].includes(activePage) && (
+      {![
+        'Dashboard',
+        'Projects',
+        'Project workspace',
+        'Messages',
+        'Notifications',
+        'My Tasks',
+        'Team',
+        'Profile & settings',
+      ].includes(activePage) && (
         <WorkspacePlaceholder page={activePage} />
       )}
     </AppLayout>
