@@ -7,6 +7,7 @@ const taskStatuses = [
   { value: 'completed', label: 'Completed' },
 ];
 const taskPriorities = ['low', 'medium', 'high'];
+const priorityRank = { low: 1, medium: 2, high: 3 };
 
 function formatDueDate(dueDate) {
   if (!dueDate) return 'No due date';
@@ -24,6 +25,8 @@ export default function MyTasksPage({ user, onOpenProject }) {
   const [rolesByProject, setRolesByProject] = useState({});
   const [statusFilter, setStatusFilter] = useState('all');
   const [priorityFilter, setPriorityFilter] = useState('all');
+  const [taskSearch, setTaskSearch] = useState('');
+  const [taskSort, setTaskSort] = useState('due_earliest');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -96,13 +99,39 @@ export default function MyTasksPage({ user, onOpenProject }) {
     loadTasks();
   }, [loadTasks]);
 
-  const visibleTasks = useMemo(
-    () => tasks.filter((task) => (
-      (statusFilter === 'all' || task.status === statusFilter)
+  const visibleTasks = useMemo(() => {
+    const query = taskSearch.trim().toLowerCase();
+    const filtered = tasks.filter((task) => (
+      (!query || task.title.toLowerCase().includes(query))
+      && (statusFilter === 'all' || task.status === statusFilter)
       && (priorityFilter === 'all' || task.priority === priorityFilter)
-    )),
-    [priorityFilter, statusFilter, tasks],
-  );
+    ));
+
+    return filtered.sort((left, right) => {
+      if (taskSort === 'due_earliest' || taskSort === 'due_latest') {
+        if (!left.due_date && !right.due_date) {
+          return left.title.localeCompare(right.title, undefined, { sensitivity: 'base' });
+        }
+        if (!left.due_date) return 1;
+        if (!right.due_date) return -1;
+
+        return taskSort === 'due_earliest'
+          ? left.due_date.localeCompare(right.due_date)
+          : right.due_date.localeCompare(left.due_date);
+      }
+
+      if (taskSort === 'priority_high') {
+        return priorityRank[right.priority] - priorityRank[left.priority]
+          || left.title.localeCompare(right.title, undefined, { sensitivity: 'base' });
+      }
+      if (taskSort === 'priority_low') {
+        return priorityRank[left.priority] - priorityRank[right.priority]
+          || left.title.localeCompare(right.title, undefined, { sensitivity: 'base' });
+      }
+
+      return left.title.localeCompare(right.title, undefined, { sensitivity: 'base' });
+    });
+  }, [priorityFilter, statusFilter, taskSearch, taskSort, tasks]);
 
   async function updateStatus(task, status) {
     if (status === task.status || !taskStatuses.some((item) => item.value === status)) return;
@@ -141,6 +170,30 @@ export default function MyTasksPage({ user, onOpenProject }) {
         </div>
       </div>
 
+      <div className="task-search-control">
+        <label htmlFor="my-task-search">Search tasks</label>
+        <div className="task-search-input-wrap">
+          <input
+            autoComplete="off"
+            id="my-task-search"
+            onChange={(event) => setTaskSearch(event.target.value)}
+            placeholder="Search by task title"
+            type="text"
+            value={taskSearch}
+          />
+          {taskSearch && (
+            <button
+              aria-label="Clear task search"
+              className="search-clear-button"
+              onClick={() => setTaskSearch('')}
+              type="button"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="task-filters">
         <label className="field-label">
           Status
@@ -162,6 +215,16 @@ export default function MyTasksPage({ user, onOpenProject }) {
             ))}
           </select>
         </label>
+        <label className="field-label">
+          Sort by
+          <select onChange={(event) => setTaskSort(event.target.value)} value={taskSort}>
+            <option value="due_earliest">Due date: Earliest first</option>
+            <option value="due_latest">Due date: Latest first</option>
+            <option value="priority_high">Priority: High to Low</option>
+            <option value="priority_low">Priority: Low to High</option>
+            <option value="title_asc">Task title: A–Z</option>
+          </select>
+        </label>
       </div>
 
       {actionError && <div className="notice notice-error" role="alert">{actionError}</div>}
@@ -177,8 +240,8 @@ export default function MyTasksPage({ user, onOpenProject }) {
         </div>
       ) : visibleTasks.length === 0 ? (
         <div className="collaboration-state">
-          <h2>No tasks match these filters</h2>
-          <p>Try a different status or priority.</p>
+          <h2>No tasks match your search and filters</h2>
+          <p>Try a different title, status, or priority.</p>
         </div>
       ) : (
         <div className="my-task-list">

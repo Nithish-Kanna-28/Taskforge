@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
 
 function formatDeadline(deadline) {
@@ -208,6 +208,9 @@ export default function ProjectsPage({ user, onOpenProject }) {
   const [editingProject, setEditingProject] = useState(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [deletingProjectId, setDeletingProjectId] = useState('');
+  const [searchText, setSearchText] = useState('');
+  const [deadlineFilter, setDeadlineFilter] = useState('all');
+  const [projectSort, setProjectSort] = useState('newest');
 
   const loadProjects = useCallback(async () => {
     if (!supabase) {
@@ -289,6 +292,33 @@ export default function ProjectsPage({ user, onOpenProject }) {
   useEffect(() => {
     loadProjects();
   }, [loadProjects]);
+
+  const visibleProjects = useMemo(() => {
+    const query = searchText.trim().toLowerCase();
+    const filtered = projects.filter((project) => {
+      const matchesName = !query || project.name.toLowerCase().includes(query);
+      const matchesDeadline = deadlineFilter === 'all'
+        || (deadlineFilter === 'has_deadline' && Boolean(project.deadline))
+        || (deadlineFilter === 'no_deadline' && !project.deadline);
+
+      return matchesName && matchesDeadline;
+    });
+
+    return filtered.sort((left, right) => {
+      if (projectSort === 'name_asc') {
+        return left.name.localeCompare(right.name, undefined, { sensitivity: 'base' });
+      }
+      if (projectSort === 'name_desc') {
+        return right.name.localeCompare(left.name, undefined, { sensitivity: 'base' });
+      }
+
+      const leftCreatedAt = new Date(left.created_at).getTime();
+      const rightCreatedAt = new Date(right.created_at).getTime();
+      return projectSort === 'oldest'
+        ? leftCreatedAt - rightCreatedAt
+        : rightCreatedAt - leftCreatedAt;
+    });
+  }, [deadlineFilter, projectSort, projects, searchText]);
 
   async function saveProject(values) {
     if (!supabase) throw new Error('Supabase is not configured.');
@@ -383,13 +413,59 @@ export default function ProjectsPage({ user, onOpenProject }) {
 
       {actionError && <div className="notice notice-error" role="alert">{actionError}</div>}
 
+      {!loading && !loadError && projects.length > 0 && (
+        <section aria-label="Search, filter, and sort projects" className="project-controls">
+          <div className="project-search-control">
+            <label htmlFor="project-search">Search projects</label>
+            <div className="project-search-input-wrap">
+              <input
+                autoComplete="off"
+                id="project-search"
+                onChange={(event) => setSearchText(event.target.value)}
+                placeholder="Search by project name"
+                type="text"
+                value={searchText}
+              />
+              {searchText && (
+                <button
+                  aria-label="Clear project search"
+                  className="search-clear-button"
+                  onClick={() => setSearchText('')}
+                  type="button"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          </div>
+          <label className="project-select-control">
+            Deadline
+            <select onChange={(event) => setDeadlineFilter(event.target.value)} value={deadlineFilter}>
+              <option value="all">All projects</option>
+              <option value="has_deadline">Has deadline</option>
+              <option value="no_deadline">No deadline</option>
+            </select>
+          </label>
+          <label className="project-select-control">
+            Sort by
+            <select onChange={(event) => setProjectSort(event.target.value)} value={projectSort}>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name_asc">Name A–Z</option>
+              <option value="name_desc">Name Z–A</option>
+            </select>
+          </label>
+        </section>
+      )}
+
       {loading ? (
         <div className="projects-loading" role="status">Loading your projects…</div>
       ) : loadError ? (
         <div className="notice notice-error" role="alert">{loadError}</div>
       ) : projects.length ? (
-        <div className="project-grid">
-          {projects.map((project) => (
+        visibleProjects.length ? (
+          <div className="project-grid">
+            {visibleProjects.map((project) => (
             <ProjectCard
               deleting={deletingProjectId === project.id}
               key={project.id}
@@ -398,8 +474,14 @@ export default function ProjectsPage({ user, onOpenProject }) {
               onOpen={() => onOpenProject(project)}
               project={project}
             />
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <section className="project-filter-empty">
+            <h2>No projects match these controls</h2>
+            <p>Try a different search or deadline filter.</p>
+          </section>
+        )
       ) : (
         <section className="projects-empty-state">
           <span className="project-empty-mark" aria-hidden="true">

@@ -1103,6 +1103,107 @@ h2,
   align-items: center;
 }
 
+.project-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 190px) minmax(160px, 200px);
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 17px;
+  padding: 15px;
+  border: 1px solid #e6e9e2;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.project-search-control,
+.project-select-control,
+.task-search-control {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-search-input-wrap,
+.task-search-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.project-search-input-wrap input,
+.task-search-input-wrap input,
+.project-select-control select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid #dce2da;
+  border-radius: 6px;
+  color: var(--green-dark);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.project-search-input-wrap input,
+.task-search-input-wrap input {
+  padding-right: 38px;
+}
+
+.project-search-input-wrap input::placeholder,
+.task-search-input-wrap input::placeholder {
+  color: #9aa49c;
+}
+
+.search-clear-button {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #718078;
+  background: #f0f3ef;
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.search-clear-button:hover {
+  color: var(--green-dark);
+  background: #e5ebe3;
+}
+
+.project-filter-empty {
+  display: grid;
+  min-height: 180px;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 25px;
+  border: 1px solid #e6e9e2;
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: #fff;
+  text-align: center;
+}
+
+.project-filter-empty h2 {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: 15px;
+}
+
+.project-filter-empty p {
+  margin: 0;
+  font-size: 11px;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2604,8 +2705,8 @@ h2,
 }
 
 .task-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 13px;
   margin-bottom: 17px;
   padding: 15px;
@@ -2615,7 +2716,12 @@ h2,
 }
 
 .task-filters .field-label {
-  min-width: 160px;
+  min-width: 0;
+}
+
+.task-search-control {
+  max-width: 560px;
+  margin-bottom: 12px;
 }
 
 .task-filters select,
@@ -3111,6 +3217,14 @@ button.my-task-project-link:hover {
   .welcome-art {
     width: 36%;
   }
+
+  .project-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 0.6fr);
+  }
+
+  .project-search-control {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 620px) {
@@ -3218,6 +3332,16 @@ button.my-task-project-link:hover {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-controls {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .project-search-control {
+    grid-column: auto;
   }
 
   .setup-card {
