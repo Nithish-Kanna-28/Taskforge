@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import ProjectFiles from '../components/ProjectFiles.jsx';
 import ProjectTeam from '../components/ProjectTeam.jsx';
 import ProjectTaskBoard from '../components/ProjectTaskBoard.jsx';
 
@@ -74,6 +75,12 @@ export default function ProjectWorkspace({ project, user, onBack, focusSection }
 
       <ProjectTaskBoard
         onProgressChange={updateTaskSummary}
+        projectId={project.id}
+        user={user}
+        viewerRole={project.role}
+      />
+
+      <ProjectFiles
         projectId={project.id}
         user={user}
         viewerRole={project.role}
